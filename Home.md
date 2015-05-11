@@ -1,2 +1,1 @@
-Welcome to the open wiki!
-[[study d3.js]]
+- [[study d3.js]]
