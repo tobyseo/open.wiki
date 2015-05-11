@@ -1,0 +1,1 @@
+- Scales are functions that map from an input domain to an output range.
