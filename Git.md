@@ -57,7 +57,7 @@ rebase 의 쉬운 정의 : 마지막 푸쉬 부터 로컬의 변경 사항들을
 - 커밋, 머지를 자주 할 것
 http://kentnguyen.com/wp-content/uploads/2012/01/git_merge_often.png
 
-# 유용한 도구들
+# 좀 더 나은 Git 사용을 위한 명령어들
 
 merging vs rebasing
 
