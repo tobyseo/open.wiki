@@ -1,4 +1,5 @@
-베스트 프랙티스
+# 베스트 프랙티스
+
 
 1. commit 하기 전에 git diff로 코드 리뷰 (버그 방지)
 - git add --patch
@@ -56,9 +57,7 @@ rebase 의 쉬운 정의 : 마지막 푸쉬 부터 로컬의 변경 사항들을
 - 커밋, 머지를 자주 할 것
 http://kentnguyen.com/wp-content/uploads/2012/01/git_merge_often.png
 
---
-
-유용한 도구들 (튜토리얼)
+# 유용한 도구들
 
 merging vs rebasing
 
