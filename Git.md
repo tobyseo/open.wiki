@@ -1,10 +1,5 @@
 베스트 프랙티스
 
-https://sethrobertson.github.io/GitBestPractices/
-http://chriskottom.com/blog/2014/02/a-few-modest-best-practices-for-git/
-https://www.lullabot.com/articles/git-best-practices-workflow-guidelines
-
-
 1. commit 하기 전에 git diff로 코드 리뷰 (버그 방지)
 - git add --patch
 - git diff --cached
@@ -26,6 +21,7 @@ https://www.lullabot.com/articles/git-best-practices-workflow-guidelines
   - 브랜치와 관련없는 버그 픽스들을 새 브랜치의 별도의 커밋으로 분리한다.
 
 3. 명령어를 위한 alise를 사용할 것 (~/.gitconfig에 추가)
+```
 [alias]
 lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr, %cn)%Creset' --abbrev-commit --date=relative
 hist = log --graph --pretty=format:'%h %ad | %s%d [%an]' --date=short
@@ -36,6 +32,7 @@ co = checkout
 ci = commit
 st = status
 br = branch
+```
 
 4. 깨끗한 커밋 히스토리를 남겨라
 git merge를 많이 쓰게되면 커밋 히스토리를 읽기 어려워짐 (git rebase와 git merge의 조합을 사용할 것)
@@ -165,3 +162,8 @@ stash
 https://git-scm.com/book/ko/v2/Git-%EB%8F%84%EA%B5%AC-Stashing%EA%B3%BC-Cleaning
 
 --
+
+참고자료
+* https://sethrobertson.github.io/GitBestPractices/
+* http://chriskottom.com/blog/2014/02/a-few-modest-best-practices-for-git/
+* https://www.lullabot.com/articles/git-best-practices-workflow-guidelines
