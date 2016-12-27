@@ -169,3 +169,7 @@ nifi.security.user.login.identity.provider=ldap-provider
   ```
 [root@node1 nifi-1.1.0.2.1.1.0-2]# bin/nifi.sh restart
 ```
+
+--
+참고 자료
+- https://community.hortonworks.com/articles/7341/nifi-user-authentication-with-ldap.html
