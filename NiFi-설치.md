@@ -89,9 +89,9 @@ KeyIdentifier [
 
 [root@node1 nifi-1.1.0.2.1.1.0-2]# vim conf/nifi.properties
 
-nifi.web.http.host=
-nifi.web.http.port=
-nifi.web.https.host=node1
+nifi.web.http.host=192.168.1.50
+nifi.web.http.port=8081
+nifi.web.https.host=
 nifi.web.https.port=9090
 nifi.security.keystore=/root/scripts/cert.p12
 nifi.security.keystoreType=PKCS12
@@ -159,7 +159,13 @@ nifi.security.user.login.identity.provider=ldap-provider
 </loginIdentityProviders>
 ```
 
-8. NiFi 서버 재시작
+8. 기존 파일 삭제
+  ```
+[root@node1 nifi-1.1.0.2.1.1.0-2]# rm ./conf/users.xml
+[root@node1 nifi-1.1.0.2.1.1.0-2]# rm ./conf/authorizations.xml
+```
+
+9. NiFi 서버 재시작
   ```
 [root@node1 nifi-1.1.0.2.1.1.0-2]# bin/nifi.sh restart
 ```
