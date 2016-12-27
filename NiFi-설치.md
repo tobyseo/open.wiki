@@ -14,7 +14,7 @@
   - server는 PKCS12로 다운(cert.pfx)
 
 4. 인증서 등록(?)
-```
+  ```
 [root@node1 scripts]# pwd
 /root/scripts
 
@@ -80,4 +80,86 @@ KeyIdentifier [
 
 이 인증서를 신뢰합니까? [아니오]:  y
 인증서가 키 저장소에 추가되었습니다.
+```
+
+5. nifi.properties 설정
+  ```
+[root@node1 nifi-1.1.0.2.1.1.0-2]# pwd
+/root/nifi-1.1.0.2.1.1.0-2
+
+[root@node1 nifi-1.1.0.2.1.1.0-2]# vim conf/nifi.properties
+
+nifi.web.http.host=
+nifi.web.http.port=
+nifi.web.https.host=node1
+nifi.web.https.port=9090
+nifi.security.keystore=/root/scripts/cert.p12
+nifi.security.keystoreType=PKCS12
+nifi.security.keystorePasswd=password486
+nifi.security.keyPasswd=password486
+nifi.security.truststore=/root/scripts/cacert.jks
+nifi.security.truststoreType=JKS
+nifi.security.truststorePasswd=hadoop
+nifi.login.identity.provider.configuration.file=./conf/login-identity-providers.xml
+nifi.security.user.login.identity.provider=ldap-provider
+```
+
+6. authorizers.xml 설정
+  ```
+[root@node1 nifi-1.1.0.2.1.1.0-2]# vim conf/authorizers.xml
+
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<authorizers>
+    <authorizer>
+        <identifier>file-provider</identifier>
+        <class>org.apache.nifi.authorization.FileAuthorizer</class>
+        <property name="Authorizations File">./conf/authorizations.xml</property>
+        <property name="Users File">./conf/users.xml</property>
+        <property name="Initial Admin Identity">CN=Demo, OU=demo, O=TobySeo, L=Seoul, ST=Seoul, C=KR</property>
+        <property name="Legacy Authorized Users File"></property>
+    </authorizer>
+</authorizers>
+```
+
+7. login-identity-providers.xml 설정
+  ```
+[root@node1 nifi-1.1.0.2.1.1.0-2]# vim ./conf/login-identity-providers.xml
+
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<loginIdentityProviders>
+    <provider>
+        <identifier>ldap-provider</identifier>
+        <class>org.apache.nifi.ldap.LdapProvider</class>
+        <property name="Authentication Strategy">SIMPLE</property>
+
+        <property name="Manager DN">uid=admin,ou=people,dc=hadoop,dc=apache,dc=org</property>
+        <property name="Manager Password">admin-password</property>
+
+        <property name="TLS - Keystore">/root/scripts/cert.p12</property>
+        <property name="TLS - Keystore Password">password486</property>
+        <property name="TLS - Keystore Type">PKCS12</property>
+        <property name="TLS - Truststore">/root/scripts/cacert.jks</property>
+        <property name="TLS - Truststore Password">hadoop</property>
+        <property name="TLS - Truststore Type">JKS</property>
+        <property name="TLS - Client Auth"></property>
+        <property name="TLS - Protocol">TLS</property>
+        <property name="TLS - Shutdown Gracefully"></property>
+
+        <property name="Referral Strategy">FOLLOW</property>
+        <property name="Connect Timeout">10 secs</property>
+        <property name="Read Timeout">10 secs</property>
+
+        <property name="Url">ldap://localhost:33389</property>
+        <property name="User Search Base">ou=people,dc=hadoop,dc=apache,dc=org</property>
+        <property name="User Search Filter">uid={0}</property>
+
+        <property name="Identity Strategy">USE_DN</property>
+        <property name="Authentication Expiration">12 hours</property>
+    </provider>
+</loginIdentityProviders>
+```
+
+8. NiFi 서버 재시작
+  ```
+[root@node1 nifi-1.1.0.2.1.1.0-2]# bin/nifi.sh restart
 ```
