@@ -12,7 +12,7 @@ class WriteCallback(OutputStreamCallback):
         out.write(self.content)
 
 
-log.info("start") # 
+log.info("start")
 flowFile = session.create()
 log.info("%s\n" % str(config)) # config 는 Processor 설정의 PROPERTIES 에서 설정한 값
 
