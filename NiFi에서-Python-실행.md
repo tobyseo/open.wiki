@@ -22,3 +22,8 @@ session.transfer(flowFile, REL_SUCCESS)
 ```
 - log.info 로깅을 위한 설정
   - `conf/logback.xml` `<logger name="org.apache.nifi.processors" level="INFO”/>`
+- 참고 자료
+  - https://my.oschina.net/u/2515462/blog/698524
+  - http://codegists.com/snippet/python/nifi-parse-jsonpy_jeffoxenberg_python
+  - https://github.com/BatchIQ/nifi-executescript-samples/tree/master/src/test/resources/python
+  - http://funnifi.blogspot.kr/2016/02/executescript-processor-hello-world.html
