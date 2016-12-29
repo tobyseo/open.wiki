@@ -20,4 +20,5 @@ writeCallback = WriteCallback("hello world!")
 flowFile = session.write(flowFile, writeCallback)
 session.transfer(flowFile, REL_SUCCESS)
 ```
-- log.info 로깅을 위한 설정 : `conf/logback.xml` `<logger name="org.apache.nifi.processors" level="INFO”/>`
+- log.info 로깅을 위한 설정
+  - `conf/logback.xml` `<logger name="org.apache.nifi.processors" level="INFO”/>`
