@@ -1,4 +1,9 @@
-##### ExecuteScript 를 통해 사용 가능한 Python Script 예제 (출력만 있는 경우)
+#### ExecuteScript
+##### 설정
+![](https://cloud.githubusercontent.com/assets/12323840/21537249/e328934c-cdd1-11e6-8a53-d4fcf049718a.png)
+- 위의 config 처럼 Property 를 추가하면 스크립트 내에서 바로 사용가능
+
+##### Python Script (출력만 있는 경우)
 ```python
 from org.apache.nifi.processor.io import OutputStreamCallback
 
