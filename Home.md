@@ -1,1 +1,2 @@
 - [[NiFi 설치]]
+- [[NiFi에서 Phthon 실행]]
