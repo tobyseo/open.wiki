@@ -1,6 +1,3 @@
-NiFi에서 Python실행
---
-
 ##### ExecuteScript 를 통해 사용 가능한 Python Script 예제 (출력만 있는 경우)
 ```python
 from org.apache.nifi.processor.io import OutputStreamCallback
