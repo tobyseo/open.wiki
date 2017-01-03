@@ -18,13 +18,14 @@
 
 - FlowFile
   - 시스템을 통해 이동하는 데이터의 단위
-  - 내용과 속성(key/value쌍)들, 두 부분으로 이루어짐
+  - 두 부분으로 이루어짐, 내용과 속성(key/value쌍)들
+  - Expression Language 로 속성 값 제어 가능
 
 - Processor
-  - 작업을 수행, FlowFile에 접근 가능
+  - 작업을 수행, FlowFile에 접근 가능(수집, 변형, 저장)
 
 - Connection
-  - Processors 간의 연결
+  - Processors 간의 연결(FlowFile 전달)
   - 동적으로 우선순위 변경이 가능한 큐들
 
 - Process Group
@@ -50,6 +51,22 @@
 - 데이터가 시스템을 통해 흐를 때 데이터의 각 지점을 추적
 - 보여주기 위하여 기록, 색인, 이벤트 생성
 - 해당 시점의 속성들과 내용을 보여줌
+  - View Details
+  - Show Lineage
 
 --
 
+### NiFi - Queue 우선 순위 설정
+
+- connection 별로 우선 순위 설정
+- 데이터에서 무엇이 중요한지 지정 - 시간, 도착 순서, 데이터 중요도
+- 많은 connection 을 하나의 연결로 내려보내(Funnel 이용), 데이터셋 들의 우선 순위를 조정
+- 필요하다면 prioritizer를 직접 개발 가능
+
+--
+
+### NiFi - Architecture
+
+![](https://nifi.apache.org/docs/nifi-docs/html/images/zero-master-node.png)
+
+![](https://nifi.apache.org/docs/nifi-docs/html/images/zero-master-cluster.png)
