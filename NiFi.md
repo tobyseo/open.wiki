@@ -71,3 +71,15 @@
 
 ![](https://cloud.githubusercontent.com/assets/12323840/21604277/adf80956-d1e5-11e6-93a8-746f95c5382f.png)
 
+--
+
+### NiFi - Python 실행
+
+--
+
+### 참고 자료
+
+- http://www.slideshare.net/combineads/nifi-69730250?qid=e42c05fc-350c-4a43-911f-351238f63144&v=&b=&from_search=1
+- http://www.slideshare.net/uprush/nifi-workshop
+- http://www.slideshare.net/BryanBende/integrating-nifi-and-apex
+- https://nifi.apache.org/
