@@ -67,6 +67,7 @@
 
 ### NiFi - Architecture
 
-![](https://nifi.apache.org/docs/nifi-docs/html/images/zero-master-node.png)
+![](https://camo.githubusercontent.com/4122e51b8ac15fce3aa5dd5e008ad3b2e8a9ddf4/68747470733a2f2f6e6966692e6170616368652e6f72672f646f63732f6e6966692d646f63732f68746d6c2f696d616765732f7a65726f2d6d61737465722d6e6f64652e706e67)
 
-![](https://nifi.apache.org/docs/nifi-docs/html/images/zero-master-cluster.png)
+![](https://camo.githubusercontent.com/4122e51b8ac15fce3aa5dd5e008ad3b2e8a9ddf4/68747470733a2f2f6e6966692e6170616368652e6f72672f646f63732f6e6966692d646f63732f68746d6c2f696d616765732f7a65726f2d6d61737465722d6e6f64652e706e67)
+
