@@ -1,14 +1,17 @@
 ### NiFi
 
-데이터의 **분산**, **처리**를 위한 시스템
+#### 정의
+- 데이터 **분산**, **처리** 시스템
+- **이종 시스템** (서로 다른 포멧, 프로토콜, ...) 간의 **데이터 흐름** 자동화 플랫폼
 
+#### 특징
 - 데이터 라우팅, 변형을 위한 _**방향성 그래프**_ 지원
 
 - 데이터 흐름의 생성, 모니터링, 제어를 위한 _**웹 기반 UI**_ 제공
 
 - 런타임에 데이터 흐름을 변경하고 동적으로 데이터 우선순위를 조정할 수 있음, _**Highly configurable**_
 
-- 전체 시스템의 데이터를 추적하는 _**Data Provenance**_
+- 전체 시스템의 데이터를 실시간으로 추적하는 _**Data Provenance**_
 
 - 커스텀 구성요소(components) 개발을 통한 _**쉬운 확장**_
 
@@ -87,3 +90,4 @@
 - http://www.slideshare.net/uprush/nifi-workshop
 - http://www.slideshare.net/BryanBende/integrating-nifi-and-apex
 - https://nifi.apache.org/
+- http://ko.hortonworks.com/apache/nifi/
