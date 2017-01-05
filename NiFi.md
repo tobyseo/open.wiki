@@ -40,6 +40,7 @@
 ### NiFi - UI
 
 실제 UI의 동작을 보며 설명
+(mac mini 의 kma Template 처음 부터 만들기)
 
 - processor 들을 드래그엔 드롭하여 흐름을 생성
 - 실시간으로 구성요소 들을 시작,중단, 설정 가능
