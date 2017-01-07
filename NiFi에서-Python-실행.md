@@ -40,6 +40,7 @@ session.transfer(flowFile, REL_SUCCESS)
 ```
 
 ##### Python Script (입력된 flowFile을 처리한 뒤 출력)
+https://gist.github.com/tobyseo/9da7940d7d34933f726a823b34232f9a
 ```python
 import json
 import sys
