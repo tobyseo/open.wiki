@@ -109,4 +109,9 @@ session.transfer(flowFile, REL_SUCCESS)
 - 모든 인터페이스를 구현해야 하며, processor라는 인스턴스가 반드시 정의되어야 함
 - session.commit()을 직접 실행해야 하며 session또한 sessionFactory.createSession()을 통해 직접 생성해야 함
 
+##### 참고 자료
+- http://funnifi.blogspot.kr/2016/02/invokescriptedprocessor-hello-world.html
+- https://github.com/apache/nifi/tree/master/nifi-nar-bundles/nifi-scripting-bundle/nifi-scripting-processors/src/test/resources/jython
 
+##### Python Script
+https://gist.github.com/tobyseo/9f91e8215585639d6e1a7707f235b261
