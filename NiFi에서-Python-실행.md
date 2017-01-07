@@ -9,10 +9,12 @@
   - putAttribute() : 새로운 attribute를 추가
   - transfer() : flowfile 전송
  
-- **context**
-- **log**
-- **REL_SUCCESS**
-- **REL_FAILURE**
+- **context** : Processor의 설정,상태등을 관리하기 위해 사용
+- **log** : 로깅을 위해 사용
+  - ```./logs/nifi-app.log``` 에 로깅
+  - ```./conf/logback.xml``` 에서 로깅 레벨 설정
+- **REL_SUCCESS** : success relationship 을 위해 사용
+- **REL_FAILURE** : failure relationship 을 위해 사용
 
 ##### Python Script (출력만 있는 경우)
 ```python
