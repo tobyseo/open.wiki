@@ -25,6 +25,56 @@ writeCallback = WriteCallback("hello world!")
 flowFile = session.write(flowFile, writeCallback)
 session.transfer(flowFile, REL_SUCCESS)
 ```
+
+##### Python Script (입력된 flowFile을 처리한 뒤 출력)
+```python
+import json
+import sys
+import traceback
+from java.nio.charset import StandardCharsets
+from org.apache.commons.io import IOUtils
+from org.apache.nifi.processor.io import StreamCallback
+
+
+class TransformCallback(StreamCallback):
+
+    def __init__(self):
+        pass
+
+    def process(self, inputStream, outputStream):
+        try:
+            # Input
+            input_text = IOUtils.toString(inputStream, StandardCharsets.UTF_8)
+            input_obj = json.loads(input_text)
+
+            # Transform
+            output_obj = input_obj
+            output_obj['value'] = output_obj['value'] * 2
+            output_obj['message'] = 'Hello'
+
+            # Output
+            output_text = json.dumps(output_obj)
+            outputStream.write(output_text)
+        except:
+            traceback.print_exc(file=sys.stdout)
+            raise
+
+
+flowFile = session.get()
+if flowFile != None:
+    log.info("=== Start ===")
+
+    flowFile = session.write(flowFile, TransformCallback())
+
+    filename = flowFile.getAttribute('filename')
+    new_filename = "%s_trans.json" % filename.split('.')[0]
+    flowFile = session.putAttribute(flowFile, "filename", new_filename)
+
+    log.info("=== Finish ===")
+
+session.transfer(flowFile, REL_SUCCESS)
+```
+
 - log.info 로깅을 위한 설정
   - `conf/logback.xml` `<logger name="org.apache.nifi.processors" level="INFO”/>`
 - 참고 자료
@@ -32,3 +82,5 @@ session.transfer(flowFile, REL_SUCCESS)
   - http://codegists.com/snippet/python/nifi-parse-jsonpy_jeffoxenberg_python
   - https://github.com/BatchIQ/nifi-executescript-samples/tree/master/src/test/resources/python
   - http://funnifi.blogspot.kr/2016/02/executescript-processor-hello-world.html
+  - https://community.hortonworks.com/articles/35568/python-script-in-nifi.html
+  - https://github.com/BatchIQ/nifi-executescript-samples/blob/master/src/test/resources/python/transform.py
