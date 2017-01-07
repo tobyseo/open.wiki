@@ -97,3 +97,16 @@ session.transfer(flowFile, REL_SUCCESS)
   - http://funnifi.blogspot.kr/2016/02/executescript-processor-hello-world.html
   - https://community.hortonworks.com/articles/35568/python-script-in-nifi.html
   - https://github.com/BatchIQ/nifi-executescript-samples/blob/master/src/test/resources/python/transform.py
+
+--
+
+#### InvokeScriptedProcessor
+
+- ExecuteScript는 Processor 인터페이스의 Trigger()만 구현하여 flowfile을 조작
+- Java로 구현하지 않고 Processor의 모든 기능을 사용하고 싶을 때는 InvokeScriptedProcessor를 사용
+- Processor 인터페이스의 getPropertyDescriptors, getRelationships, onTregger 등을 직접 구현해야 하며 properties, relationships 를 직접 정의할 수 있음
+- ExecuteScript는 REL_SUCCESS, REL_FAILUTRE 이 두개의 relationships만 사용 가능하지만, InvokeScriptedProcessor는 모든 relationships을 정의할 수 있음
+- 모든 인터페이스를 구현해야 하며, processor라는 인스턴스가 반드시 정의되어야 함
+- session.commit()을 직접 실행해야 하며 session또한 sessionFactory.createSession()을 통해 직접 생성해야 함
+
+
