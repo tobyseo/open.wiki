@@ -3,6 +3,17 @@
 ![](https://cloud.githubusercontent.com/assets/12323840/21537249/e328934c-cdd1-11e6-8a53-d4fcf049718a.png)
 - 위의 config 처럼 Property 를 추가하면 스크립트 내에서 바로 사용가능
 
+##### 변수(스크립트에서 사용)
+- **session** : flowfile을 다루기 위해 사용
+  - create() : 새 filwfile을 생성
+  - putAttribute() : 새로운 attribute를 추가
+  - transfer() : flowfile 전송
+ 
+- **context**
+- **log**
+- **REL_SUCCESS**
+- **REL_FAILURE**
+
 ##### Python Script (출력만 있는 경우)
 ```python
 from org.apache.nifi.processor.io import OutputStreamCallback
