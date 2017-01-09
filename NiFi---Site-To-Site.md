@@ -17,4 +17,4 @@ NiFi Site-to-Site 프로토콜
 - 로드 밸런싱 자동화
   - 노드들이 원격 클러스터에 추가되거나 제거될 경우 해당 노드로 향하는 데이터량를 자동으로 조정
 - FlowFile attribute 유지
-  - Flowfile
+  - Flowfile이 프로토콜을 통해 전송 될 때, attribute도 자동으로 함께 전송
