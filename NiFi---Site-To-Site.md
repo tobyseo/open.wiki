@@ -1,4 +1,4 @@
-NiFi Site-to-Site 프로토콜
+NiFi Site-to-Site 프로토콜  
 한 인스턴스에서 다른 인스턴스로 데이터를 전송
 
 장점
