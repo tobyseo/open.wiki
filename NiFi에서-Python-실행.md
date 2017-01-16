@@ -116,3 +116,12 @@ session.transfer(flowFile, REL_SUCCESS)
 
 ##### Python Script
 https://gist.github.com/tobyseo/9f91e8215585639d6e1a7707f235b261
+
+--
+
+#### ExecuteProcess
+
+- Batch Duration 설정을 통해 daemon 프로세스의 출력을 일정 주기로 가져올 수 있음
+  - Scheduling 의 Run schedule 를 0으로 설정해야 함
+    - 이렇게 하지 않을 경우 오동작을 일으킴 (최초 1회는 Batch Duration 만큼 후에 결과가 나오고 그 다음은 Run schedule 에 따름)
+  - daemon이 아닌 프로세스의 경우엔 사용할 수 없음
